@@ -1,0 +1,24 @@
+# NexaSight 作为 Spring AI 1.0 的 OpenAI 兼容后端
+# 把这份 application.yml 放进任意 SpringBoot 3.x 工程的 src/main/resources/.
+# 启动后, ChatClient.builder().build() 即可直接消费 NexaSight 暴露的虚拟模型.
+
+spring:
+  application:
+    name: nexasight-spring-demo
+
+  ai:
+    openai:
+      base-url: ${NEXASIGHT_BRIDGE_URL:http://localhost:8000}
+      api-key: ${SPRING_AI_API_KEY:sk-nexasight-internal-xxxx}
+      chat:
+        options:
+          model: ${NEXASIGHT_VIRTUAL_MODEL:qwen-plus-via-nexasight}
+          temperature: 0.3
+          max-tokens: 1024
+      embedding:
+        options:
+          model: text-embedding-v3-via-nexasight
+
+logging:
+  level:
+    org.springframework.ai: INFO

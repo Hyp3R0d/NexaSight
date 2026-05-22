@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Projects\ZTECompetition\Co-Sight\play_vqa_direct.py", line 26, in <module>
+    print(f"\U0001f4f7 ÕýÔÚ·ÖÎöÍ¼Æ¬: {IMAGE_PATH}\n")
+UnicodeEncodeError: 'gbk' codec can't encode character '\U0001f4f7' in position 0: illegal multibyte sequence

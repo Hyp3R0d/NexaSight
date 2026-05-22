@@ -1,0 +1,60 @@
+app:
+  description: NexaSight + Dify 标准 RAG 工作流 (LLM 节点指向 NexaSight OpenAI 兼容端点)
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: NexaSight-RAG-Standard
+
+workflow:
+  graph:
+    nodes:
+      - id: start
+        type: start
+        data:
+          variables:
+            - {variable: query, type: text-input, label: 用户问题, required: true}
+            - {variable: nexasight_trace_id, type: text-input, label: 追踪 ID, required: false}
+      - id: retrieve
+        type: knowledge-retrieval
+        data:
+          dataset_ids:
+            - ds-corp-policy-2026
+          retrieval_mode: hybrid
+          top_k: 6
+          reranking_enable: true
+          reranking_model:
+            provider: cohere
+            model: rerank-multilingual-v3.0
+      - id: llm
+        type: llm
+        data:
+          model:
+            provider: openai_api_compatible
+            name: qwen-plus-via-nexasight
+            mode: chat
+            completion_params:
+              temperature: 0.3
+              max_tokens: 1024
+          prompt_template:
+            - role: system
+              text: |
+                你是企业知识助手。严格基于检索到的资料回答用户问题, 不要编造。
+                若资料无关或不足以回答, 直接说 "缺乏依据"。
+            - role: user
+              text: |
+                检索到的资料:
+                {{#retrieve.result#}}
+
+                用户问题:
+                {{#start.query#}}
+      - id: end
+        type: end
+        data:
+          outputs:
+            - {variable: answer, value_selector: [llm, text]}
+            - {variable: trace_id, value_selector: [start, nexasight_trace_id]}
+
+    edges:
+      - {source: start, target: retrieve}
+      - {source: retrieve, target: llm}
+      - {source: llm, target: end}

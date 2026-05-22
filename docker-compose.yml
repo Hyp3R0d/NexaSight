@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  cosight-agent:
+    build: .
+    container_name: cosight-agent-v2
+    environment:
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-sk-fallback}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - .:/app
+    # Tail /dev/null enables dev container sleeping
+    command: [ "tail", "-f", "/dev/null" ]
+    restart: unless-stopped

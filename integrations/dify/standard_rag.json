@@ -1,0 +1,22 @@
+{
+  "app": {
+    "mode": "workflow",
+    "name": "NexaSight-RAG-Standard",
+    "description": "Standard RAG workflow using NexaSight as LLM provider"
+  },
+  "workflow": {
+    "graph": {
+      "nodes": [
+        {"id": "start", "type": "start", "data": {"variables": [{"name": "query", "type": "string"}]}},
+        {"id": "retrieve", "type": "knowledge-retrieval", "data": {"dataset_ids": ["ds-corp-policy-2026"], "retrieval_mode": "hybrid", "top_k": 6}},
+        {"id": "llm", "type": "llm", "data": {"model": {"provider": "openai_api_compatible", "name": "qwen-vl-max-via-nexasight"}, "prompt_template": "你是企业知识助手。基于检索:{{#retrieve.result#}} 回答 {{#start.query#}}"}},
+        {"id": "end", "type": "end"}
+      ],
+      "edges": [
+        {"source": "start", "target": "retrieve"},
+        {"source": "retrieve", "target": "llm"},
+        {"source": "llm", "target": "end"}
+      ]
+    }
+  }
+}

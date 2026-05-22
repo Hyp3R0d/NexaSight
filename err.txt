@@ -1,0 +1,16 @@
+AUDIO FAILED: 
+Traceback (most recent call last):
+  File "C:\Projects\ZTECompetition\Co-Sight\debug.py", line 7, in run_debug
+    test_audio_flow_with_mock()
+  File "C:\Projects\ZTECompetition\Co-Sight\tests\test_video_audio_flow.py", line 31, in test_audio_flow_with_mock
+    assert result.status == "success"
+AssertionError
+
+VIDEO FAILED: 
+Traceback (most recent call last):
+  File "C:\Projects\ZTECompetition\Co-Sight\debug.py", line 14, in run_debug
+    test_video_flow_with_mock()
+  File "C:\Projects\ZTECompetition\Co-Sight\tests\test_video_audio_flow.py", line 56, in test_video_flow_with_mock
+    assert result.status == "success"
+AssertionError
+
